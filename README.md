@@ -6,7 +6,7 @@
 
 I build AI systems that do real work, like **RAG chatbots**, **hybrid ATS matching engines** and **workflow automation**. I turn data into analysis and reports, and I build applications with AI tools like **Claude**, **GPT** and **Antigravity IDE**.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Live-c8ff3d?style=for-the-badge&labelColor=07060c)](https://poreddysricharithareddy11.github.io/poreddysricharithareddy11/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live-c8ff3d?style=for-the-badge&labelColor=07060c)](https://poreddysricharithareddy11.github.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/poreddy-sri-charitha-reddy-249653280/)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/poreddysricharithareddy11)
 
