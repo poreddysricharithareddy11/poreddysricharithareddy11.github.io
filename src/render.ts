@@ -10,6 +10,7 @@ import {
   skills,
   leadership,
   certifications,
+  aiTools,
   type Project,
   type SkillGroup,
 } from "./data";
@@ -133,7 +134,8 @@ const about = () => {
     `&nbsp;&nbsp;arch: <span class="s">"B.Tech CSE · AI &amp; ML"</span>,`,
     `&nbsp;&nbsp;base: <span class="s">"Visakhapatnam, IN"</span>,`,
     `&nbsp;&nbsp;cgpa: <span class="n">9.13</span>,`,
-    `&nbsp;&nbsp;focus: [<span class="s">"RAG"</span>, <span class="s">"NLP"</span>, <span class="s">"ML"</span>, <span class="s">"MERN"</span>],`,
+    `&nbsp;&nbsp;focus: [<span class="s">"RAG"</span>, <span class="s">"NLP"</span>, <span class="s">"ML"</span>, <span class="s">"Automation"</span>],`,
+    `&nbsp;&nbsp;aiTools: [<span class="s">"Claude"</span>, <span class="s">"GPT"</span>, <span class="s">"Antigravity IDE"</span>],`,
     `&nbsp;&nbsp;status: <span class="s">"shipping AI @ Jayarama"</span>,`,
     `&nbsp;&nbsp;openTo: <span class="k">true</span>,`,
     `};`,
@@ -142,7 +144,7 @@ const about = () => {
   return `
   <section id="about" class="${s.section}" data-section>
     <div class="${s.container}">
-      ${head(L, "Trained on curiosity,", "tuned for impact.", "AI & ML undergraduate at GVPCEW. I take models from the notebook to production, building retrieval chatbots, matching engines and automation workflows that save people real hours.")}
+      ${head(L, "Trained on curiosity,", "tuned for impact.", "AI & ML undergraduate at GVPCEW. I take models from the notebook to production, automate workflows, and turn raw data into analysis and reports that save people real hours.")}
       <div class="${s.aboutGrid}">
         <div class="${s.panel} ${s.modelCard}" data-reveal data-tilt-soft>
           <div class="${s.modelHead}">
@@ -162,6 +164,24 @@ const about = () => {
             </div>`,
             )
             .join("")}
+        </div>
+        <div class="${s.panel} ${s.aiPanel}" data-reveal>
+          <div>
+            <span class="${s.statLabel}">AI-augmented builder</span>
+            <h3 class="${s.aiTitle}">I build with <span style="color:#c8ff3d">AI tools</span></h3>
+            <p class="${s.aiText}">I use AI tools to design, code, debug and ship applications quickly. My web apps, including PayWise and the dental aligner platform, were built with AI-assisted development.</p>
+          </div>
+          <div class="${s.aiTools}">
+            ${aiTools
+              .map(
+                (t) => `
+              <div class="${s.aiTool}">
+                <strong>${esc(t.name)}</strong>
+                <span>${esc(t.use)}</span>
+              </div>`,
+              )
+              .join("")}
+          </div>
         </div>
         <div class="${s.panel} ${s.eduList}" data-reveal>
           ${education

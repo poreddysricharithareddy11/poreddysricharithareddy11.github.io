@@ -1,5 +1,5 @@
 import * as s from "../styles/ui.css";
-import { profile, experience, projects, skills, skillGroups, education } from "../data";
+import { profile, experience, projects, skills, skillGroups, education, aiTools } from "../data";
 import { copyText, toast } from "./interactions";
 
 type Out = string | string[];
@@ -77,6 +77,10 @@ export function initTerminal(hooks: { scrollTo: (id: string) => void; pulse: () 
         return [...by].map(([g, list]) => `<span class="vi">${g}:</span> ${list.join(", ")}`);
       },
     },
+    aitools: {
+      desc: "AI tools I build with",
+      run: () => aiTools.map((t) => `<span class="hl">${t.name.padEnd(16)}</span>${t.use}`),
+    },
     education: { desc: "academic record", run: () => education.map((e) => `<span class="hl">${e.score.padEnd(6)}</span>${e.degree}, ${e.school} (${e.period})`) },
     linkedin: {
       desc: "open LinkedIn",
@@ -144,7 +148,7 @@ export function initTerminal(hooks: { scrollTo: (id: string) => void; pulse: () 
     if (res) (Array.isArray(res) ? res : [res]).forEach((l) => l && print(l));
   };
 
-  ["help", "whoami", "projects", "skills", "linkedin", "github", "resume", "sudo hire charitha"].forEach((h) => {
+  ["help", "whoami", "aitools", "projects", "skills", "linkedin", "github", "resume", "sudo hire charitha"].forEach((h) => {
     const b = document.createElement("button");
     b.className = s.termHint;
     b.textContent = h;

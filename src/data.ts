@@ -13,12 +13,12 @@ export const profile = {
   roles: [
     "AI Solutions Engineer",
     "RAG Chatbot Builder",
-    "ML Model Trainer",
-    "Full-Stack MERN Dev",
-    "Data Storyteller",
+    "Workflow Automation Builder",
+    "Data Analyst & Reporter",
+    "AI-Assisted App Builder",
   ],
   pitch:
-    "I build AI systems that do real work, like resume-matching engines, RAG chatbots and workflow automation, and I ship them as full-stack products.",
+    "I build AI systems that do real work, like resume-matching engines, RAG chatbots and workflow automation. I turn data into analysis and reports, and I use AI tools like Claude, GPT and Antigravity IDE to build and ship applications fast.",
 } as const;
 
 export interface Stat {
@@ -79,17 +79,17 @@ export const experience: Experience[] = [
       "Designed and built application workflows that streamline civil valuation operations, automate repetitive tasks and make employees more productive.",
       "Built a RAG chatbot, an end-to-end secure messaging app, and location intelligence that retrieves addresses and PIN codes and analyses nearby civic amenities from geo-coordinates.",
     ],
-    tags: ["RAG", "LLMs", "Geo-Intelligence", "Automation", "E2E Encryption"],
+    tags: ["RAG", "LLMs", "Workflow Automation", "Process Design", "Geo-Intelligence"],
   },
   {
     role: "System Engineer",
     org: "Lumora Systems",
     period: "Jun — Aug 2025",
     points: [
-      "Built a MERN stack web app for dental aligner solutions with a 4-member team, owning the responsive React.js interfaces.",
-      "Hands-on with full-stack development, deployment and database management.",
+      "Built a web application for dental aligner solutions with a 4-member team, using AI tools to speed up development of the responsive interfaces.",
+      "Hands-on with deployment, database management and team delivery workflows.",
     ],
-    tags: ["React.js", "Node.js", "MongoDB", "Express", "Deployment"],
+    tags: ["AI-Assisted Dev", "Team of 4", "Deployment", "Databases"],
   },
   {
     role: "Data Analyst Intern",
@@ -99,7 +99,7 @@ export const experience: Experience[] = [
       "Did data preprocessing, EDA and modelling (regression, classification, NLP, clustering) on the Play Store, Retail Sales and Twitter Sentiment datasets.",
       "Received a Letter of Recommendation for quality work delivered on deadline.",
     ],
-    tags: ["Pandas", "NumPy", "SQL", "Seaborn", "NLP"],
+    tags: ["Data Analysis", "Reporting", "Pandas", "SQL", "Seaborn"],
   },
 ];
 
@@ -124,13 +124,13 @@ export const projects: Project[] = [
     tagline: "Hybrid resume analysis & job matching",
     kind: "NLP · FRM",
     description:
-      "A full-stack recruitment platform for recruiters and job seekers. It parses resumes with AI, matches candidates to jobs semantically, runs skill-gap analysis, and gives recruiters dashboards and application tracking.",
+      "An AI-powered recruitment platform for recruiters and job seekers. It parses resumes with AI, matches candidates to jobs semantically, runs skill-gap analysis, and gives recruiters dashboards and application tracking.",
     highlights: [
       "Hybrid ATS engine: SBERT 50% + TF-IDF 30% + rule-based 20%",
       "Random Forest model: 92.41% shortlisting accuracy",
       "89.57% job recommendation accuracy",
     ],
-    stack: ["Python", "SBERT", "TF-IDF", "Random Forest", "React.js", "MongoDB"],
+    stack: ["Python", "SBERT", "TF-IDF", "Random Forest", "NLP", "MongoDB"],
     repo: "https://github.com/poreddysricharithareddy11/AI-Job-Portal",
     visual: "ats",
     featured: true,
@@ -139,15 +139,15 @@ export const projects: Project[] = [
     id: "paywise",
     name: "PayWise",
     tagline: "Online money transaction platform",
-    kind: "MERN · Analytics · Alerts",
+    kind: "Analysis · Reporting · Alerting",
     description:
-      "A secure digital payment platform with UPI and phone transfers, real-time balance tracking, transaction history, interactive spending charts, category-wise analysis and spending limits.",
+      "A digital payment platform built with AI-assisted development. It handles UPI and phone transfers and live balances, and its analytics layer reports spending by category with interactive charts and alerts when limits are hit.",
     highlights: [
-      "UPI & phone transfers with live balances",
-      "Category analytics + spending-limit alerts",
+      "Category-wise spending analysis & charts",
+      "Spending-limit alerts and transaction reports",
       "Deployed on Vercel · Render · MongoDB Atlas",
     ],
-    stack: ["MongoDB", "Express.js", "React.js", "Node.js", "Vercel", "Render"],
+    stack: ["AI-Assisted Dev", "Analytics", "Reporting", "Alerts", "MongoDB Atlas", "Vercel"],
     repo: "https://github.com/poreddysricharithareddy11/PayWise-MERN-Application",
     live: "https://pay-wise-mern-application.vercel.app",
     visual: "payments",
@@ -181,22 +181,22 @@ export const projects: Project[] = [
     id: "jra",
     name: "JRA Exam Portal",
     tagline: "Proctored MCQ examination portal",
-    kind: "Full-Stack",
+    kind: "Web App · Proctoring",
     description:
       "A proctored MCQ examination portal with separate admin and candidate logins, for running secure online assessments.",
     highlights: ["Admin & candidate roles", "Proctored test sessions", "MCQ authoring & scoring"],
-    stack: ["Full-Stack", "Auth", "Proctoring"],
+    stack: ["Auth", "Proctoring", "Scoring"],
     repo: "https://github.com/poreddysricharithareddy11/JRA_Exam_Portal",
     visual: "exam",
   },
 ];
 
-export type SkillGroup = "lang" | "ai" | "dev" | "tools" | "aitools";
+export type SkillGroup = "lang" | "ai" | "auto" | "tools" | "aitools";
 
 export const skillGroups: Record<SkillGroup, { label: string; color: string }> = {
   ai: { label: "AI & Data", color: "#c8ff3d" },
   lang: { label: "Languages & DBs", color: "#a78bfa" },
-  dev: { label: "Development", color: "#38bdf8" },
+  auto: { label: "Automation & Analytics", color: "#38bdf8" },
   tools: { label: "Tools & Platforms", color: "#fb7185" },
   aitools: { label: "AI Tools", color: "#fbbf24" },
 };
@@ -216,19 +216,30 @@ export const skills: { name: string; group: SkillGroup; weight: number }[] = [
   { name: "MySQL", group: "lang", weight: 0.65 },
   { name: "C", group: "lang", weight: 0.6 },
   { name: "R", group: "lang", weight: 0.55 },
-  { name: "REST APIs", group: "dev", weight: 0.85 },
-  { name: "React.js", group: "dev", weight: 0.8 },
-  { name: "Node.js", group: "dev", weight: 0.7 },
-  { name: "Workflow Automation", group: "dev", weight: 0.8 },
+  { name: "Workflow Automation", group: "auto", weight: 1 },
+  { name: "Process Automation", group: "auto", weight: 0.85 },
+  { name: "Data Analysis", group: "auto", weight: 0.95 },
+  { name: "Reporting", group: "auto", weight: 0.85 },
+  { name: "Dashboards", group: "auto", weight: 0.75 },
+  { name: "Alerting", group: "auto", weight: 0.6 },
+  { name: "EDA", group: "auto", weight: 0.8 },
+  { name: "REST APIs", group: "auto", weight: 0.65 },
   { name: "GitHub", group: "tools", weight: 0.75 },
   { name: "Power BI", group: "tools", weight: 0.65 },
   { name: "Google Colab", group: "tools", weight: 0.6 },
   { name: "MongoDB Atlas", group: "tools", weight: 0.6 },
   { name: "VS Code", group: "tools", weight: 0.55 },
   { name: "Excel", group: "tools", weight: 0.5 },
-  { name: "Claude", group: "aitools", weight: 0.8 },
-  { name: "GPT", group: "aitools", weight: 0.7 },
-  { name: "Antigravity IDE", group: "aitools", weight: 0.6 },
+  { name: "Claude", group: "aitools", weight: 0.95 },
+  { name: "GPT", group: "aitools", weight: 0.9 },
+  { name: "Antigravity IDE", group: "aitools", weight: 0.85 },
+  { name: "AI-Assisted Dev", group: "aitools", weight: 0.9 },
+];
+
+export const aiTools: { name: string; use: string }[] = [
+  { name: "Claude", use: "Coding, debugging, writing and RAG prototyping" },
+  { name: "GPT", use: "Ideation, drafting and data tasks" },
+  { name: "Antigravity IDE", use: "AI-first, agentic app development" },
 ];
 
 export const leadership = [

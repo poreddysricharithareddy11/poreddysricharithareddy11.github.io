@@ -928,3 +928,42 @@ globalStyle(`${codeLine}`, { "@media": { [bp.mobile]: { whiteSpace: "normal", fo
 globalStyle(`${modelCard}`, { "@media": { [bp.mobile]: { padding: "20px 16px" } } });
 globalStyle(`${atsSeg}`, { "@media": { [bp.mobile]: { fontSize: "10px" } } });
 globalStyle(`${ghGrid} > :nth-child(n+5)`, { "@media": { [bp.mobile]: { display: "none" } } });
+
+/* ───────── AI tools panel ───────── */
+export const aiPanel = style({
+  gridColumn: "1 / -1",
+  padding: "28px",
+  display: "grid",
+  gridTemplateColumns: "1fr 1.3fr",
+  gap: "28px",
+  alignItems: "center",
+  "@media": { [bp.tablet]: { gridTemplateColumns: "1fr" } },
+});
+export const aiTitle = style({
+  fontFamily: vars.font.display,
+  fontWeight: 800,
+  fontSize: "clamp(26px, 2.8vw, 38px)",
+  lineHeight: 1.05,
+  letterSpacing: "-0.03em",
+  margin: "10px 0 12px",
+});
+export const aiText = style({ color: vars.color.textDim, fontSize: "15px", maxWidth: "48ch" });
+export const aiTools = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(3, 1fr)",
+  gap: "12px",
+  "@media": { [bp.mobile]: { gridTemplateColumns: "1fr" } },
+});
+export const aiTool = style({
+  padding: "18px",
+  borderRadius: vars.radius.md,
+  border: `1px solid ${vars.color.line}`,
+  background: "rgba(251,191,36,.05)",
+  display: "flex",
+  flexDirection: "column",
+  gap: "6px",
+  transition: `transform .35s ${vars.ease.out}, border-color .35s`,
+  ":hover": { transform: "translateY(-4px)", borderColor: vars.color.amber },
+});
+globalStyle(`${aiTool} strong`, { fontFamily: vars.font.mono, fontSize: "15px", color: vars.color.amber });
+globalStyle(`${aiTool} span`, { fontSize: "13px", color: vars.color.textDim });

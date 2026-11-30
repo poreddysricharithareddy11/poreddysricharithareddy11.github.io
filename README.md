@@ -4,7 +4,7 @@
 
 **AI & ML Engineer** · Freelance AI Solutions Engineer @ Jayarama Associates · B.Tech CSE (AI & ML), GVPCEW, CGPA 9.13
 
-I build AI systems that do real work, like **RAG chatbots**, **hybrid ATS matching engines** and **workflow automation**, and I ship them as full-stack products.
+I build AI systems that do real work, like **RAG chatbots**, **hybrid ATS matching engines** and **workflow automation**. I turn data into analysis and reports, and I build applications with AI tools like **Claude**, **GPT** and **Antigravity IDE**.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-Live-c8ff3d?style=for-the-badge&labelColor=07060c)](https://poreddysricharithareddy11.github.io/poreddysricharithareddy11/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/poreddy-sri-charitha-reddy-249653280/)
@@ -19,14 +19,25 @@ I build AI systems that do real work, like **RAG chatbots**, **hybrid ATS matchi
 | Project | What it does |
 |---|---|
 | [**AI Job Portal**](https://github.com/poreddysricharithareddy11/AI-Job-Portal) | Hybrid ATS engine (SBERT 50% · TF-IDF 30% · rules 20%). Random Forest model with 92.41% shortlisting accuracy and 89.57% job-recommendation accuracy |
-| [**PayWise**](https://github.com/poreddysricharithareddy11/PayWise-MERN-Application) · [live](https://pay-wise-mern-application.vercel.app) | MERN payment platform: UPI/phone transfers, spending analytics, limit alerts |
+| [**PayWise**](https://github.com/poreddysricharithareddy11/PayWise-MERN-Application) · [live](https://pay-wise-mern-application.vercel.app) | Payment platform built with AI-assisted development: UPI/phone transfers, spending analysis, reporting and limit alerts |
 | [**TFI Heroes**](https://github.com/poreddysricharithareddy11/tfi-heroes) · [live](https://poreddysricharithareddy11.github.io/tfi-heroes/) | Animated reminder companion, available as a web app and as a desktop avatar |
 | [**JRA Exam Portal**](https://github.com/poreddysricharithareddy11/JRA_Exam_Portal) | Proctored MCQ examination portal with admin and candidate roles |
 | **Diabetes Prediction** | LR vs SVM vs Random Forest with a Streamlit UI |
 
 ## 🛠️ Toolkit
 
-`Python` `SQL` `MongoDB` `MySQL` `C` `R` · `Machine Learning` `NLP` `RAG` `SBERT` `PySpark` `Hive` · `React.js` `Node.js` `REST APIs` · `Power BI` `Colab` `GitHub` · `Claude` `GPT`
+**AI & Data:** `Machine Learning` `NLP` `RAG` `SBERT` `Statistics` `PySpark` `Hive`
+**Automation & Analytics:** `Workflow Automation` `Process Automation` `Data Analysis` `Reporting` `Dashboards` `Alerting` `EDA` `REST APIs`
+**Languages & DBs:** `Python` `SQL` `MongoDB` `MySQL` `C` `R`
+**Tools:** `Power BI` `Excel` `Google Colab` `GitHub` `VS Code` `MongoDB Atlas`
+
+## 🤖 AI tools I build with
+
+| Tool | How I use it |
+|---|---|
+| **Claude** | Coding, debugging, writing and RAG prototyping |
+| **GPT** | Ideation, drafting and data tasks |
+| **Antigravity IDE** | AI-first, agentic app development |
 
 ---
 
