@@ -29,7 +29,7 @@ export const vars = createGlobalTheme(":root", {
     out: "cubic-bezier(0.16, 1, 0.3, 1)",
     spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
   },
-  z: { canvas: "0", content: "2", nav: "50", cursor: "90", overlay: "100", loader: "200" },
+  z: { canvas: "0", content: "2", nav: "50", overlay: "100", cursor: "150", loader: "200" },
 });
 
 export const bp = {

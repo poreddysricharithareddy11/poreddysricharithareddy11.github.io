@@ -290,8 +290,8 @@ const visual = (p: Project) => {
   }
 };
 
-const projectCard = (p: Project, i: number) => {
-  const span = p.featured ? s.projFeatured : i >= 3 ? s.projWide : "";
+const projectCard = (p: Project) => {
+  const span = p.featured ? s.projFeatured : "";
   return `
   <article class="${s.panel} ${s.projCard} ${span}" data-tilt data-reveal data-cursor="${p.live ? "LIVE" : "CODE"}">
     <span class="${s.glare}"></span>
@@ -324,7 +324,7 @@ const projectsSection = () => {
           <a class="${s.projLink}" href="${profile.github}" ${ext}>${icons.github(14)} All repositories ${icons.arrow(14)}</a>
         </div>
         <div class="${s.ghGrid}" id="gh-grid">
-          ${Array.from({ length: 4 }, () => `<div class="${s.panel} ${s.ghRepo} ${s.skeleton}"></div>`).join("")}
+          ${Array.from({ length: profile.pinnedRepos.length }, () => `<div class="${s.panel} ${s.ghRepo} ${s.skeleton}"></div>`).join("")}
         </div>
       </div>
     </div>

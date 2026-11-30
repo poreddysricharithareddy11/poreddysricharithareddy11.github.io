@@ -476,11 +476,22 @@ globalStyle(`${codeLine} .p`, { color: vars.color.textDim });
 globalStyle(`${codeLine} .c`, { color: vars.color.textFaint, fontStyle: "italic" });
 
 export const statGrid = style({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "22px" });
-export const stat = style({ padding: "24px", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "158px", position: "relative", overflow: "hidden" });
+export const stat = style({
+  padding: "24px",
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "space-between",
+  minHeight: "158px",
+  position: "relative",
+  overflow: "hidden",
+  "@media": { [bp.mobile]: { padding: "18px", minHeight: "128px" } },
+});
 export const statValue = style({
   fontFamily: vars.font.display,
   fontWeight: 800,
   fontSize: "clamp(32px, 3.3vw, 48px)",
+  // Wide display face: keep "92.41%" inside a half-width card on phones.
+  "@media": { [bp.mobile]: { fontSize: "clamp(22px, 6.4vw, 32px)" } },
   lineHeight: 1,
   letterSpacing: "-0.04em",
 });
@@ -528,9 +539,11 @@ export const expTrack = style({
   width: "max-content",
   "@media": {
     [bp.tablet]: { flexDirection: "column", width: "auto", paddingRight: "max(16px, calc((100vw - 1240px) / 2))" },
+    // No pinned horizontal scroll when motion is reduced: wrap cards instead of clipping them.
+    "(prefers-reduced-motion: reduce)": { flexWrap: "wrap", width: "auto", rowGap: "24px", paddingRight: "max(16px, calc((100vw - 1240px) / 2))" },
   },
 });
-export const expIntro = style({ width: "min(420px, 80vw)", flexShrink: 0, display: "flex", flexDirection: "column", justifyContent: "center", "@media": { [bp.tablet]: { width: "auto" } } });
+export const expIntro = style({ width: "min(540px, 80vw)", flexShrink: 0, display: "flex", flexDirection: "column", justifyContent: "center", "@media": { [bp.tablet]: { width: "auto" } } });
 export const expCard = style({
   width: "min(560px, 84vw)",
   flexShrink: 0,
@@ -540,7 +553,10 @@ export const expCard = style({
   gap: "18px",
   position: "relative",
   overflow: "hidden",
-  "@media": { [bp.tablet]: { width: "auto" } },
+  "@media": {
+    "(prefers-reduced-motion: reduce)": { flex: "1 1 460px", width: "auto" },
+    [bp.tablet]: { width: "auto" },
+  },
 });
 export const epoch = style({
   display: "flex",
@@ -595,8 +611,8 @@ export const projCard = style({
   ":hover": { borderColor: "rgba(200,255,61,.35)" },
   "@media": { [bp.tablet]: { gridColumn: "auto" } },
 });
+// Row 1: featured (4) + one card (2). Every later row: three equal cards (2 + 2 + 2).
 export const projFeatured = style({ gridColumn: "span 4" });
-export const projWide = style({ gridColumn: "span 3" });
 export const glare = style({
   position: "absolute",
   inset: 0,
@@ -697,7 +713,13 @@ export const orbitBody = style({ position: "absolute", top: "-6px", left: "50%",
 export const ghStrip = style({ marginTop: "56px" });
 export const ghHead = style({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", marginBottom: "18px", flexWrap: "wrap" });
 export const ghTitle = style({ fontFamily: vars.font.mono, fontSize: "13px", color: vars.color.textDim, display: "flex", alignItems: "center", gap: "10px" });
-export const ghGrid = style({ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "14px" });
+// Fixed column counts so the 6 pinned repos always fill complete rows (3+3, 2+2+2, 1 per row).
+export const ghGrid = style({
+  display: "grid",
+  gridTemplateColumns: "repeat(3, 1fr)",
+  gap: "14px",
+  "@media": { [bp.tablet]: { gridTemplateColumns: "repeat(2, 1fr)" }, [bp.mobile]: { gridTemplateColumns: "1fr" } },
+});
 export const ghRepo = style({
   padding: "18px",
   borderRadius: vars.radius.md,
@@ -762,7 +784,7 @@ export const leadGrid = style({
   gap: "22px",
   "@media": { [bp.tablet]: { gridTemplateColumns: "1fr" } },
 });
-export const leadCard = style({ padding: "28px", display: "flex", flexDirection: "column", gap: "12px", minHeight: "220px", position: "relative", overflow: "hidden" });
+export const leadCard = style({ padding: "28px", display: "flex", flexDirection: "column", gap: "12px", position: "relative", overflow: "hidden" });
 globalStyle(`${leadCard} h3`, { fontFamily: vars.font.display, fontSize: "22px", fontWeight: 700, lineHeight: 1.15, letterSpacing: "-0.01em" });
 globalStyle(`${leadCard} p`, { color: vars.color.textDim, fontSize: "14.5px" });
 export const leadNum = style({ fontFamily: vars.font.mono, fontSize: "12px", color: vars.color.signal });
@@ -927,7 +949,6 @@ globalStyle(`${ghMeta} > span, ${ghRepo} strong`, { display: "inline-flex", alig
 globalStyle(`${codeLine}`, { "@media": { [bp.mobile]: { whiteSpace: "normal", fontSize: "12.5px", lineHeight: 1.8, overflow: "visible" } } });
 globalStyle(`${modelCard}`, { "@media": { [bp.mobile]: { padding: "20px 16px" } } });
 globalStyle(`${atsSeg}`, { "@media": { [bp.mobile]: { fontSize: "10px" } } });
-globalStyle(`${ghGrid} > :nth-child(n+5)`, { "@media": { [bp.mobile]: { display: "none" } } });
 
 /* ───────── AI tools panel ───────── */
 export const aiPanel = style({
