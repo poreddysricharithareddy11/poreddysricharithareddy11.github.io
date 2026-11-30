@@ -330,7 +330,7 @@ function main() {
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        void loadGithub(profile.githubUser, grid, profile.github).then(() => ScrollTrigger.refresh());
+        void loadGithub(profile.githubUser, grid, profile.github, profile.pinnedRepos).then(() => ScrollTrigger.refresh());
       },
       { rootMargin: "600px" },
     );

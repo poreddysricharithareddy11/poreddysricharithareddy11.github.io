@@ -9,6 +9,16 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/poreddy-sri-charitha-reddy-249653280/",
   github: "https://github.com/poreddysricharithareddy11",
   githubUser: "poreddysricharithareddy11",
+  // Mirrors the repos pinned on the GitHub profile, in display order.
+  // The public REST API can't read pins, so keep this in sync by hand.
+  pinnedRepos: [
+    "AI-Job-Portal",
+    "PayWise-MERN-Application",
+    "EDA-on-Retail-Sales-Data",
+    "image-classification-for-food-processing",
+    "JRA_Exam_Portal",
+    "tfi-heroes",
+  ],
   resume: "Charitha_Reddy_Resume.pdf",
   roles: [
     "AI Solutions Engineer",

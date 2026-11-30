@@ -320,7 +320,7 @@ const projectsSection = () => {
       <div class="${s.projGrid}">${projects.map(projectCard).join("")}</div>
       <div class="${s.ghStrip}" data-reveal>
         <div class="${s.ghHead}">
-          <p class="${s.ghTitle}"><span class="${s.liveDot}"></span>LIVE FROM GITHUB · latest public repos</p>
+          <p class="${s.ghTitle}"><span class="${s.liveDot}"></span>LIVE FROM GITHUB · pinned repos</p>
           <a class="${s.projLink}" href="${profile.github}" ${ext}>${icons.github(14)} All repositories ${icons.arrow(14)}</a>
         </div>
         <div class="${s.ghGrid}" id="gh-grid">

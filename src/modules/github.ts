@@ -21,7 +21,7 @@ const LANG_COLORS: Record<string, string> = {
   CSS: "#663399",
 };
 
-const CACHE_KEY = "gh-repos-v1";
+const CACHE_KEY = "gh-repos-v2";
 const TTL = 1000 * 60 * 30;
 
 const esc = (v: string) => v.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -53,13 +53,13 @@ function writeCache(data: Repo[]) {
   }
 }
 
-export async function loadGithub(user: string, grid: HTMLElement, profileUrl: string): Promise<void> {
+export async function loadGithub(user: string, grid: HTMLElement, profileUrl: string, pinned: readonly string[]): Promise<void> {
   let repos = readCache();
   if (!repos) {
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 7000);
-      const res = await fetch(`https://api.github.com/users/${user}/repos?sort=pushed&per_page=30`, {
+      const res = await fetch(`https://api.github.com/users/${user}/repos?sort=pushed&per_page=100`, {
         signal: ctrl.signal,
         headers: { Accept: "application/vnd.github+json" },
       });
@@ -75,8 +75,12 @@ export async function loadGithub(user: string, grid: HTMLElement, profileUrl: st
     }
   }
 
-  grid.innerHTML = repos
-    .slice(0, 8)
+  // Show only pinned repos, in pinned order; fall back to the latest ones if none match.
+  const byName = new Map(repos.map((r) => [r.name.toLowerCase(), r]));
+  const pinnedRepos = pinned.map((n) => byName.get(n.toLowerCase())).filter((r): r is Repo => !!r);
+  const shown = pinnedRepos.length ? pinnedRepos : repos.slice(0, 8);
+
+  grid.innerHTML = shown
     .map(
       (r) => `
     <a class="${s.panel} ${s.ghRepo}" href="${r.html_url}" target="_blank" rel="noopener noreferrer" data-cursor-hover>
