@@ -1,0 +1,260 @@
+// Single source of truth for all portfolio content (sourced from the resume).
+
+export const profile = {
+  name: "Poreddy Sri Charitha Reddy",
+  short: "Charitha",
+  title: "AI & ML Engineer",
+  location: "Visakhapatnam, India",
+  email: "poreddysricharithareddy11@gmail.com",
+  linkedin: "https://www.linkedin.com/in/poreddy-sri-charitha-reddy-249653280/",
+  github: "https://github.com/poreddysricharithareddy11",
+  githubUser: "poreddysricharithareddy11",
+  resume: "Charitha_Reddy_Resume.pdf",
+  roles: [
+    "AI Solutions Engineer",
+    "RAG Chatbot Builder",
+    "ML Model Trainer",
+    "Full-Stack MERN Dev",
+    "Data Storyteller",
+  ],
+  pitch:
+    "I build AI systems that do real work, like resume-matching engines, RAG chatbots and workflow automation, and I ship them as full-stack products.",
+} as const;
+
+export interface Stat {
+  value: number;
+  decimals: number;
+  suffix: string;
+  label: string;
+}
+
+export const stats: Stat[] = [
+  { value: 9.13, decimals: 2, suffix: "", label: "B.Tech CGPA" },
+  { value: 92.41, decimals: 2, suffix: "%", label: "Shortlisting accuracy" },
+  { value: 3, decimals: 0, suffix: "", label: "Industry roles" },
+  { value: 10, decimals: 1, suffix: "", label: "SSC CGPA" },
+];
+
+export interface Education {
+  degree: string;
+  school: string;
+  period: string;
+  score: string;
+}
+
+export const education: Education[] = [
+  {
+    degree: "B.Tech, CSE (AI & ML)",
+    school: "GVP College of Engineering for Women",
+    period: "2022 – 2026",
+    score: "9.13",
+  },
+  {
+    degree: "Intermediate (MPC), BIEAP",
+    school: "Oxford VIT Jr College",
+    period: "2020 – 2022",
+    score: "9.6",
+  },
+  { degree: "SSC, AP", school: "Oxford School", period: "2019 – 2020", score: "10.0" },
+];
+
+export interface Experience {
+  role: string;
+  org: string;
+  orgNote?: string;
+  period: string;
+  current?: boolean;
+  points: string[];
+  tags: string[];
+}
+
+export const experience: Experience[] = [
+  {
+    role: "Freelance AI Solutions Engineer",
+    org: "Jayarama Associates",
+    orgNote: "Civil Valuation Company",
+    period: "Aug 2026 — Present",
+    current: true,
+    points: [
+      "Designed and built application workflows that streamline civil valuation operations, automate repetitive tasks and make employees more productive.",
+      "Built a RAG chatbot, an end-to-end secure messaging app, and location intelligence that retrieves addresses and PIN codes and analyses nearby civic amenities from geo-coordinates.",
+    ],
+    tags: ["RAG", "LLMs", "Geo-Intelligence", "Automation", "E2E Encryption"],
+  },
+  {
+    role: "System Engineer",
+    org: "Lumora Systems",
+    period: "Jun — Aug 2025",
+    points: [
+      "Built a MERN stack web app for dental aligner solutions with a 4-member team, owning the responsive React.js interfaces.",
+      "Hands-on with full-stack development, deployment and database management.",
+    ],
+    tags: ["React.js", "Node.js", "MongoDB", "Express", "Deployment"],
+  },
+  {
+    role: "Data Analyst Intern",
+    org: "Oasis Infobyte",
+    period: "May — Jun 2024",
+    points: [
+      "Did data preprocessing, EDA and modelling (regression, classification, NLP, clustering) on the Play Store, Retail Sales and Twitter Sentiment datasets.",
+      "Received a Letter of Recommendation for quality work delivered on deadline.",
+    ],
+    tags: ["Pandas", "NumPy", "SQL", "Seaborn", "NLP"],
+  },
+];
+
+export interface Project {
+  id: string;
+  name: string;
+  tagline: string;
+  kind: string;
+  description: string;
+  highlights: string[];
+  stack: string[];
+  repo?: string;
+  live?: string;
+  visual: "ats" | "payments" | "classifier" | "orbit" | "exam";
+  featured?: boolean;
+}
+
+export const projects: Project[] = [
+  {
+    id: "jobportal",
+    name: "AI Job Portal",
+    tagline: "Hybrid resume analysis & job matching",
+    kind: "NLP · FRM",
+    description:
+      "A full-stack recruitment platform for recruiters and job seekers. It parses resumes with AI, matches candidates to jobs semantically, runs skill-gap analysis, and gives recruiters dashboards and application tracking.",
+    highlights: [
+      "Hybrid ATS engine: SBERT 50% + TF-IDF 30% + rule-based 20%",
+      "Random Forest model: 92.41% shortlisting accuracy",
+      "89.57% job recommendation accuracy",
+    ],
+    stack: ["Python", "SBERT", "TF-IDF", "Random Forest", "React.js", "MongoDB"],
+    repo: "https://github.com/poreddysricharithareddy11/AI-Job-Portal",
+    visual: "ats",
+    featured: true,
+  },
+  {
+    id: "paywise",
+    name: "PayWise",
+    tagline: "Online money transaction platform",
+    kind: "MERN · Analytics · Alerts",
+    description:
+      "A secure digital payment platform with UPI and phone transfers, real-time balance tracking, transaction history, interactive spending charts, category-wise analysis and spending limits.",
+    highlights: [
+      "UPI & phone transfers with live balances",
+      "Category analytics + spending-limit alerts",
+      "Deployed on Vercel · Render · MongoDB Atlas",
+    ],
+    stack: ["MongoDB", "Express.js", "React.js", "Node.js", "Vercel", "Render"],
+    repo: "https://github.com/poreddysricharithareddy11/PayWise-MERN-Application",
+    live: "https://pay-wise-mern-application.vercel.app",
+    visual: "payments",
+  },
+  {
+    id: "diabetes",
+    name: "Diabetes Prediction",
+    tagline: "Early-stage risk screening with ML",
+    kind: "ML Models · Algorithms",
+    description:
+      "A machine learning app that screens for early-stage diabetes, comparing Logistic Regression, SVM and Random Forest behind an interactive Streamlit UI to support healthcare decisions.",
+    highlights: ["Logistic Regression vs SVM vs Random Forest", "Interactive Streamlit interface", "Built for accessible healthcare support"],
+    stack: ["Python", "scikit-learn", "Streamlit", "Pandas"],
+    repo: "https://github.com/poreddysricharithareddy11",
+    visual: "classifier",
+  },
+  {
+    id: "tfi",
+    name: "TFI Heroes",
+    tagline: "Animated hero reminder companion",
+    kind: "Web · Desktop",
+    description:
+      "An animated reminder companion that ships as a web app and as a Windows desktop avatar that stays on top of other windows.",
+    highlights: ["Web app + always-on-top desktop avatar", "Character animation", "Live on GitHub Pages"],
+    stack: ["TypeScript", "Animation", "Desktop"],
+    repo: "https://github.com/poreddysricharithareddy11/tfi-heroes",
+    live: "https://poreddysricharithareddy11.github.io/tfi-heroes/",
+    visual: "orbit",
+  },
+  {
+    id: "jra",
+    name: "JRA Exam Portal",
+    tagline: "Proctored MCQ examination portal",
+    kind: "Full-Stack",
+    description:
+      "A proctored MCQ examination portal with separate admin and candidate logins, for running secure online assessments.",
+    highlights: ["Admin & candidate roles", "Proctored test sessions", "MCQ authoring & scoring"],
+    stack: ["Full-Stack", "Auth", "Proctoring"],
+    repo: "https://github.com/poreddysricharithareddy11/JRA_Exam_Portal",
+    visual: "exam",
+  },
+];
+
+export type SkillGroup = "lang" | "ai" | "dev" | "tools" | "aitools";
+
+export const skillGroups: Record<SkillGroup, { label: string; color: string }> = {
+  ai: { label: "AI & Data", color: "#c8ff3d" },
+  lang: { label: "Languages & DBs", color: "#a78bfa" },
+  dev: { label: "Development", color: "#38bdf8" },
+  tools: { label: "Tools & Platforms", color: "#fb7185" },
+  aitools: { label: "AI Tools", color: "#fbbf24" },
+};
+
+export const skills: { name: string; group: SkillGroup; weight: number }[] = [
+  { name: "Machine Learning", group: "ai", weight: 1 },
+  { name: "NLP", group: "ai", weight: 0.95 },
+  { name: "RAG Chatbots", group: "ai", weight: 0.95 },
+  { name: "Statistics", group: "ai", weight: 0.8 },
+  { name: "PySpark", group: "ai", weight: 0.6 },
+  { name: "Hive", group: "ai", weight: 0.5 },
+  { name: "SBERT", group: "ai", weight: 0.7 },
+  { name: "Random Forest", group: "ai", weight: 0.65 },
+  { name: "Python", group: "lang", weight: 1 },
+  { name: "SQL", group: "lang", weight: 0.85 },
+  { name: "MongoDB", group: "lang", weight: 0.8 },
+  { name: "MySQL", group: "lang", weight: 0.65 },
+  { name: "C", group: "lang", weight: 0.6 },
+  { name: "R", group: "lang", weight: 0.55 },
+  { name: "REST APIs", group: "dev", weight: 0.85 },
+  { name: "React.js", group: "dev", weight: 0.8 },
+  { name: "Node.js", group: "dev", weight: 0.7 },
+  { name: "Workflow Automation", group: "dev", weight: 0.8 },
+  { name: "GitHub", group: "tools", weight: 0.75 },
+  { name: "Power BI", group: "tools", weight: 0.65 },
+  { name: "Google Colab", group: "tools", weight: 0.6 },
+  { name: "MongoDB Atlas", group: "tools", weight: 0.6 },
+  { name: "VS Code", group: "tools", weight: 0.55 },
+  { name: "Excel", group: "tools", weight: 0.5 },
+  { name: "Claude", group: "aitools", weight: 0.8 },
+  { name: "GPT", group: "aitools", weight: 0.7 },
+  { name: "Antigravity IDE", group: "aitools", weight: 0.6 },
+];
+
+export const leadership = [
+  {
+    title: "Class Representative",
+    period: "2022 – 2026",
+    text: "Coordinated between students and faculty, resolved academic issues and organised class activities.",
+  },
+  {
+    title: "President, Mathematical Sciences Club",
+    period: "2024 – 2025",
+    text: "Led workshops, events and knowledge-sharing sessions.",
+  },
+  {
+    title: "3rd Prize, Open Book Challenge",
+    period: "College level",
+    text: "Mathematics & Applications. Also attended the week-long “Statistics for ML” workshop at GVP-LIAS Club.",
+  },
+];
+
+export const certifications = [
+  "NPTEL · Problem Solving through C",
+  "NPTEL · Applied Linear Algebra in AI-ML",
+  "Forage · Data Analytics & Visualization",
+  "HackerRank · Problem Solving",
+  "LeetCode · Intro to Pandas",
+  "LeetCode · SQL50",
+  "Oasis Infobyte · Letter of Recommendation",
+];
