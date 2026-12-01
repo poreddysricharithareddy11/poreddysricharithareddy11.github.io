@@ -88,10 +88,14 @@ export function initSkillsGraph(canvas: HTMLCanvasElement, legend: HTMLElement, 
     if (na && nb) links.push({ a: na, b: nb, len: 120, cross: true });
   });
 
-  nodes.forEach((n) => {
-    ctx.font = n.hub ? "600 12px 'JetBrains Mono', monospace" : "500 12.5px 'Space Grotesk', sans-serif";
-    n.lw = ctx.measureText(n.hub ? n.label.toUpperCase() : n.label).width;
-  });
+  const measure = () =>
+    nodes.forEach((n) => {
+      ctx.font = n.hub ? "600 12px 'JetBrains Mono', monospace" : "500 12.5px 'Space Grotesk', sans-serif";
+      n.lw = ctx.measureText(n.hub ? n.label.toUpperCase() : n.label).width;
+    });
+  measure();
+  // Web fonts may land after init; re-measure so collision boxes match the drawn labels.
+  void document.fonts?.ready.then(measure);
 
   const neighbors = new Map<Node, Set<Node>>();
   nodes.forEach((n) => neighbors.set(n, new Set([n])));
@@ -163,11 +167,11 @@ export function initSkillsGraph(canvas: HTMLCanvasElement, legend: HTMLElement, 
       l.b.vx -= fx * dt;
       l.b.vy -= fy * dt;
     });
-    // centering + integrate
+    // centering + integrate (gentle, so clusters use the whole canvas instead of a thin band)
     const portrait = H > W;
     nodes.forEach((n) => {
-      n.vx += (cx - n.x) * (portrait ? 0.14 : 0.07) * dt;
-      n.vy += (cy - n.y) * (portrait ? 0.035 : 0.14) * dt;
+      n.vx += (cx - n.x) * (portrait ? 0.1 : 0.05) * dt;
+      n.vy += (cy - n.y) * (portrait ? 0.03 : 0.07) * dt;
       if (n.pinned) {
         n.vx = 0;
         n.vy = 0;
@@ -177,9 +181,55 @@ export function initSkillsGraph(canvas: HTMLCanvasElement, legend: HTMLElement, 
       n.vy *= 0.9;
       n.x += n.vx * dt * 6;
       n.y += n.vy * dt * 6;
-      n.x = Math.max(n.r + 10, Math.min(W - n.r - 16 - n.lw, n.x));
-      n.y = Math.max(n.r + topPad, Math.min(H - n.r - 30, n.y));
+      clamp(n);
     });
+    // A few relaxation passes so no two dot+label boxes overlap.
+    for (let pass = 0; pass < 3; pass++) separate();
+  };
+
+  const clamp = (n: Node) => {
+    n.x = Math.max(n.r + 10, Math.min(W - n.r - 16 - n.lw, n.x));
+    n.y = Math.max(n.r + topPad, Math.min(H - n.r - 30, n.y));
+  };
+
+  // Each node occupies its dot plus the label drawn to its right.
+  const LABEL_GAP = 7;
+  const PAD = 5;
+  const box = (n: Node) => {
+    const half = Math.max(n.r, 9) + PAD / 2;
+    return { x0: n.x - n.r - PAD / 2, x1: n.x + n.r + LABEL_GAP + n.lw + PAD / 2, y0: n.y - half, y1: n.y + half };
+  };
+  const separate = () => {
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const A = box(a);
+        const B = box(b);
+        const ox = Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0);
+        const oy = Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0);
+        if (ox <= 0 || oy <= 0) continue;
+        // Push along the axis that needs the smaller move; labels are wide, so this is usually vertical.
+        const vertical = oy < ox;
+        const amount = vertical ? oy : ox;
+        const sign = vertical ? (b.y >= a.y ? 1 : -1) : (b.x + (B.x1 - B.x0) / 2 >= a.x + (A.x1 - A.x0) / 2 ? 1 : -1);
+        const wa = a.pinned ? 0 : b.pinned ? 1 : 0.5;
+        const wb = 1 - wa;
+        if (vertical) {
+          a.y -= sign * amount * wa;
+          b.y += sign * amount * wb;
+          a.vy *= 0.5;
+          b.vy *= 0.5;
+        } else {
+          a.x -= sign * amount * wa;
+          b.x += sign * amount * wb;
+          a.vx *= 0.5;
+          b.vx *= 0.5;
+        }
+        if (!a.pinned) clamp(a);
+        if (!b.pinned) clamp(b);
+      }
+    }
   };
 
   const active = (n: Node) => filter === "all" || n.group === filter;
@@ -315,12 +365,24 @@ export function initSkillsGraph(canvas: HTMLCanvasElement, legend: HTMLElement, 
     }),
   );
 
-  // Seed positions around the centre once the size is known.
-  nodes.forEach((n) => {
-    n.x += W / 2;
-    n.y += H / 2;
+  // Seed positions once the size is known: spread hubs on an ellipse that fills the canvas,
+  // and start each skill near its own hub so clusters don't tangle.
+  const rx = Math.max(60, W * 0.3);
+  const ry = Math.max(60, (H - topPad) * 0.3);
+  const cy0 = (H + topPad) / 2;
+  groups.forEach((g, i) => {
+    const hub = byId.get(`hub:${g}`)!;
+    const a = (i / groups.length) * Math.PI * 2 - Math.PI / 2;
+    hub.x = W / 2 + Math.cos(a) * rx;
+    hub.y = cy0 + Math.sin(a) * ry;
   });
-  for (let i = 0; i < 120; i++) step(0.016);
+  nodes.forEach((n) => {
+    if (n.hub) return;
+    const hub = byId.get(`hub:${n.group}`)!;
+    n.x = hub.x + (Math.random() - 0.5) * 90;
+    n.y = hub.y + (Math.random() - 0.5) * 90;
+  });
+  for (let i = 0; i < 240; i++) step(0.016);
 
   let raf = 0;
   let visible = false;

@@ -285,6 +285,8 @@ export const h2 = style({
   lineHeight: 0.98,
   letterSpacing: "-0.035em",
   maxWidth: "16ch",
+  // Phones: size from the viewport so the longest word ("embedding", italic) always fits the gutter.
+  "@media": { [bp.mobile]: { fontSize: "min(calc((100vw - 32px) / 9.4), 44px)" } },
 });
 export const h2Accent = style({
   color: "transparent",
@@ -392,8 +394,12 @@ export const heroName = style({
   lineHeight: 0.88,
   letterSpacing: "-0.045em",
   textTransform: "uppercase",
+  // Phones: "CHARITHA" is the widest line; scale it to the viewport so it isn't clipped.
+  "@media": { [bp.mobile]: { fontSize: "min(calc((100vw - 32px) / 9.2), 60px)" } },
 });
-export const heroLine = style({ display: "block", overflow: "hidden", paddingBottom: "0.04em" });
+// overflow:hidden masks the line-reveal animation; the padding gives the outlined strokes room
+// so the edges of the first/last letters aren't shaved off.
+export const heroLine = style({ display: "block", overflow: "hidden", padding: "0.04em 0.06em 0.06em 0", margin: "-0.04em 0 -0.02em" });
 export const heroLineOutline = style({ color: "transparent", WebkitTextStroke: `2px ${vars.color.text}` });
 export const char = style({ display: "inline-block", willChange: "transform" });
 export const heroSub = style({
@@ -740,7 +746,14 @@ export const skeleton = style({
 });
 
 /* ───────────────────────── skills graph ───────────────────────── */
-export const skillsShell = style({ position: "relative", height: "clamp(460px, 68vh, 640px)", overflow: "hidden", touchAction: "pan-y" });
+export const skillsShell = style({
+  position: "relative",
+  height: "clamp(520px, 74vh, 680px)",
+  overflow: "hidden",
+  touchAction: "pan-y",
+  // Narrow screens stack labels vertically, so give the graph more height there.
+  "@media": { [bp.mobile]: { height: "clamp(620px, 96vh, 820px)" } },
+});
 export const skillsCanvas = style({ width: "100%", height: "100%", cursor: "grab" });
 export const skillsLegend = style({
   position: "absolute",
@@ -825,6 +838,8 @@ export const contactTitle = style({
   lineHeight: 0.92,
   letterSpacing: "-0.045em",
   margin: "0 auto",
+  // Phones: keep "something" / "intelligent." inside the screen.
+  "@media": { [bp.mobile]: { fontSize: "min(calc((100vw - 32px) / 8.8), 60px)" } },
 });
 export const contactRow = style({ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "14px", marginTop: "48px" });
 export const emailBtn = style({
